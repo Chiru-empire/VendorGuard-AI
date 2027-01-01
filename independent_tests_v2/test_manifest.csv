@@ -1,0 +1,11 @@
+scenario,document_filenames,expected_decision,expected_findings,reasoning
+TC01,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,APPROVED,None,Form and all three documents agree.
+TC02,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,PENDING,RSK-02,Account and IFSC already belong to an approved vendor with a different PAN.
+TC03,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,APPROVED,None,"Proprietor's legal name differs from trade name, which is legitimate."
+TC04,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,REJECTED,TAX-03 (critical),PAN inside the GSTIN differs from the submitted PAN.
+TC05,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf; previous_bank_confirmation_letter.pdf,PENDING,CHG-01,Bank details differ from the previous submission with the same PAN.
+TC06,gst_registration_sheet.pdf; delivery_note_wrong_type.pdf; bank_confirmation_letter.pdf,PENDING,"DOC-pan_document, DOC-01",A delivery note sits in the PAN slot.
+TC07,gst_registration_sheet.pdf; bank_confirmation_letter.pdf,PENDING,"DOC-pan_document, DOC-01",No PAN document is supplied.
+TC08,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,PENDING,BNK-01,Bank beneficiary is not the legal entity.
+TC09,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,PENDING,"DOC-bank_proof, DOC-01",Bank letter is a badly degraded scan.
+TC10,gst_registration_sheet.pdf; pan_information_sheet.pdf; bank_confirmation_letter.pdf,APPROVED,None,Unfamiliar layouts carry consistent information.

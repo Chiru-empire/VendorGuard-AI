@@ -1,1 +1,9 @@
 streamlit>=1.50,<2
+plotly>=5,<7
+
+pymupdf
+reportlab
+pytest
+
+google-genai
+python-dotenv
