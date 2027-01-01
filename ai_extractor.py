@@ -218,5 +218,6 @@ DOCUMENT TEXT END
         metadata["evidence_checked"] = True
         return extracted, None
 
-    except Exception:
+    except Exception as e:
+        print(f"GEMINI ERROR: {type(e).__name__}: {e}", flush=True)
         return {}, "AI extraction unavailable; manual review required"
